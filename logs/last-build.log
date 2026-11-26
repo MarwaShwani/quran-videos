@@ -1,33 +1,33 @@
-run: 44523612460  job status: success  Thu Nov 19 12:39:17 UTC 2026
-Start position: {'next_surah': 2, 'next_ayah': 77, 'next_background': 60, 'clips_made': 130, 'khatmas_completed': 0, 'next_painting': 70, 'khatma_clips': 95, 'next_featured': 22}
+run: 45829399195  job status: success  Thu Nov 26 13:49:56 UTC 2026
+Start position: {'next_surah': 2, 'next_ayah': 85, 'next_background': 60, 'clips_made': 144, 'khatmas_completed': 0, 'next_painting': 84, 'khatma_clips': 102, 'next_featured': 29}
 Design: painting_words
 Reciter (reciter): الشيخ عبدالباسط عبدالصمد {'mujawwad': 1, 'murattal': 2}
-  rendered 969 frames in 41s
-[1/14] khatma 002_077-078.mp4  32.3s  2026-11-20T10:00:00+03:00
-  rendered 1215 frames in 48s
-[2/14] khatma 002_079-079.mp4  40.5s  2026-11-20T20:00:00+03:00
-  rendered 1119 frames in 45s
-[3/14] khatma 002_080-080.mp4  37.3s  2026-11-21T10:00:00+03:00
-  rendered 653 frames in 28s
-[4/14] khatma 002_081-081.mp4  21.8s  2026-11-21T20:00:00+03:00
-  rendered 537 frames in 23s
-[5/14] khatma 002_082-082.mp4  17.9s  2026-11-22T10:00:00+03:00
-  rendered 1993 frames in 80s
-[6/14] khatma 002_083-083.mp4  66.4s  2026-11-22T20:00:00+03:00
-  rendered 1123 frames in 45s
-[7/14] khatma 002_084-084.mp4  37.4s  2026-11-23T10:00:00+03:00
-  rendered 1226 frames in 50s
-[8/14] featured f023_097_001-005.mp4  40.9s  2026-11-23T20:00:00+03:00
-  rendered 2020 frames in 81s
-[9/14] featured f024_036_001-009.mp4  67.3s  2026-11-24T10:00:00+03:00
-  rendered 1899 frames in 79s
-[10/14] featured f025_059_022-024.mp4  63.3s  2026-11-24T20:00:00+03:00
-  rendered 2268 frames in 96s
-[11/14] featured f026_018_001-005.mp4  75.6s  2026-11-25T10:00:00+03:00
-  rendered 1137 frames in 47s
-[12/14] featured f027_002_201-202.mp4  37.9s  2026-11-25T20:00:00+03:00
-  rendered 1513 frames in 61s
-[13/14] featured f028_003_190-191.mp4  50.4s  2026-11-26T10:00:00+03:00
-  rendered 1560 frames in 65s
-[14/14] featured f029_025_063-067.mp4  52.0s  2026-11-26T20:00:00+03:00
-Next position: {'next_surah': 2, 'next_ayah': 85, 'next_background': 60, 'clips_made': 144, 'khatmas_completed': 0, 'next_painting': 84, 'khatma_clips': 102, 'next_featured': 29}
+  rendered 3266 frames in 210s
+[1/14] khatma 002_085-085.mp4  108.8s  2026-11-27T10:00:00+03:00
+  rendered 634 frames in 41s
+[2/14] khatma 002_086-086.mp4  21.1s  2026-11-27T20:00:00+03:00
+  rendered 1535 frames in 101s
+[3/14] khatma 002_087-087.mp4  51.2s  2026-11-28T10:00:00+03:00
+  rendered 515 frames in 33s
+[4/14] khatma 002_088-088.mp4  17.1s  2026-11-28T20:00:00+03:00
+  rendered 1536 frames in 99s
+[5/14] khatma 002_089-089.mp4  51.2s  2026-11-29T10:00:00+03:00
+  rendered 1385 frames in 87s
+[6/14] khatma 002_090-090.mp4  46.2s  2026-11-29T20:00:00+03:00
+  rendered 1733 frames in 108s
+[7/14] khatma 002_091-091.mp4  57.8s  2026-11-30T10:00:00+03:00
+  rendered 561 frames in 42s
+[8/14] featured f030_108_001-003.mp4  18.7s  2026-11-30T20:00:00+03:00
+  rendered 1640 frames in 105s
+[9/14] featured f031_099_001-008.mp4  54.6s  2026-12-01T10:00:00+03:00
+  rendered 1169 frames in 76s
+[10/14] featured f032_057_004-004.mp4  38.9s  2026-12-01T20:00:00+03:00
+  rendered 1368 frames in 91s
+[11/14] featured f033_102_001-008.mp4  45.6s  2026-12-02T10:00:00+03:00
+  rendered 1260 frames in 80s
+[12/14] featured f034_001_001-007.mp4  42.0s  2026-12-02T20:00:00+03:00
+  rendered 1022 frames in 64s
+[13/14] featured f035_003_008-009.mp4  34.0s  2026-12-03T10:00:00+03:00
+  rendered 1626 frames in 104s
+[14/14] featured f036_002_255-255.mp4  54.2s  2026-12-03T20:00:00+03:00
+Next position: {'next_surah': 2, 'next_ayah': 92, 'next_background': 60, 'clips_made': 158, 'khatmas_completed': 0, 'next_painting': 98, 'khatma_clips': 109, 'next_featured': 36}
