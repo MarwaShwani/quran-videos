@@ -32,12 +32,12 @@
     "timezone": "Asia/Baghdad",
     "posts_per_day": 2,
     "times": [
-      "10:00",
+      "16:52",
       "20:00"
     ],
-    "_note": "10:00 = next part of the sequential khatma; 20:00 (prime time) = a well-known / comforting passage from the featured list.",
+    "_note": "16:52 (moved from 10:00 on 5 Dec 2026, the time the best-performing video went out) = next part of the sequential khatma; 20:00 (prime time) = a well-known / comforting passage from the featured list.",
     "slots": {
-      "10:00": "khatma",
+      "16:52": "khatma",
       "20:00": "featured"
     }
   },
