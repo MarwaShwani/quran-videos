@@ -1,0 +1,45 @@
+name: Fix muted clip with Islam Sobhi
+on:
+  workflow_dispatch:
+    inputs:
+      surah: {description: "Surah number", required: true}
+      from_ayah: {description: "First ayah (must be 1 for now)", default: "1"}
+      to_ayah: {description: "Last ayah", required: true}
+      label: {description: "Text at the top of the video (hook or surah name)", required: true}
+      painting: {description: "Painting title (part of it) to reuse", default: ""}
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install tools
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install -q pillow requests arabic-reshaper python-bidi numpy uroman
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Get painting library
+        run: |
+          mkdir -p paintings
+          gh release download paintings -D paintings -R "$GITHUB_REPOSITORY" || echo "No paintings yet"
+      - name: Build Sobhi clip
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python -u scripts/fix_sobhi.py --surah "${{ inputs.surah }}" --from "${{ inputs.from_ayah }}" \
+            --to "${{ inputs.to_ayah }}" --label "${{ inputs.label }}" --painting "${{ inputs.painting }}" \
+            --library paintings --out out 2>&1 | tee out/fix.log
+      - name: Publish
+        run: |
+          TAG="sobhi-fix-r${{ github.run_number }}"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --title "Sobhi fix ${{ inputs.surah }}:${{ inputs.from_ayah }}-${{ inputs.to_ayah }}" \
+            --notes "Re-made with Islam Sobhi's recitation because the TikTok post went out muted." \
+            out/*.mp4 out/alignment.json out/fix.log
