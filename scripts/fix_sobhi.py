@@ -37,6 +37,14 @@ def load_f32(path):
     return np.frombuffer(raw, np.float32).copy()
 
 
+def clean_ar(w):
+    """Plain Arabic letters for romanization: drop Quranic annotation marks and
+    harakat, map wasla/dagger alef to plain alef."""
+    w = w.replace("\u0671", "\u0627").replace("\u0670", "\u0627")
+    w = re.sub(r"[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]", "", w)
+    return w
+
+
 def align(x, words, window_s):
     """Return [(start_s, end_s, score)] per word, aligning words to the start of x."""
     import torch
@@ -50,6 +58,7 @@ def align(x, words, window_s):
     u = ur.Uroman()
     toks = []
     for w in words:
+        w = clean_ar(w)
         r = u.romanize_string(w, lcode="ara").lower().replace("’", "'")
         r = "".join(c for c in r if c in d and c not in ("*", "-", "|"))
         if not r:
@@ -59,7 +68,7 @@ def align(x, words, window_s):
     seg = torch.from_numpy(x[: int(window_s * SR)]).unsqueeze(0)
     with torch.inference_mode():
         em, _ = model(seg)
-    transcript = toks + ["*"]
+    transcript = ["*"] + toks + ["*"]
     targets = torch.tensor([[d[c] for w in transcript for c in w]], dtype=torch.int32)
     ali, scores = torchaudio.functional.forced_align(em, targets, blank=0)
     ali, scores = ali[0], scores[0].exp()
@@ -70,6 +79,7 @@ def align(x, words, window_s):
         ws = spans[i:i + len(w)]
         i += len(w)
         if w == "*":
+            log(f"  star span {ws[0].start * ratio:.2f}-{ws[-1].end * ratio:.2f}")
             continue
         s = ws[0].start * ratio
         e = ws[-1].end * ratio
