@@ -1,0 +1,129 @@
+{
+ "_note": "Recurring 23:30 set in Islam Sobhi's voice (Marwa, 27 Dec 2026). parts = [[surah, from, to], ...]; one version is rendered per painting so repeats do not re-post the same file. Built by .github/workflows/sobhi-set.yml.",
+ "reciter": "القارئ إسلام صبحي",
+ "hashtag_sets": [
+  [
+   "#القران_الكريم",
+   "#تلاوة",
+   "#صدقه_جاريه",
+   "#quran",
+   "#العراق"
+  ],
+  [
+   "#قرآن",
+   "#تلاوة_خاشعة",
+   "#اسلام_صبحي",
+   "#راحة_نفسية",
+   "#العراق"
+  ],
+  [
+   "#قران_كريم",
+   "#راحة_القلب",
+   "#اسلام_صبحي",
+   "#اكسبلور",
+   "#العراق"
+  ]
+ ],
+ "clips": [
+  {
+   "id": "kursi",
+   "parts": [
+    [
+     2,
+     255,
+     255
+    ]
+   ],
+   "hook": "آية الكرسي",
+   "place": "سورة البقرة | الآية ٢٥٥",
+   "tag": "#آية_الكرسي",
+   "paintings": [
+    "File:Twilight in the Wilderness by Frederic Edwin Church (3).jpg",
+    "File:Albert Bierstadt - Sunset on the Plains (c. 1887).jpg",
+    "File:Gifford Sanford Robinson In the Wilderness Twilight.jpg"
+   ]
+  },
+  {
+   "id": "muawwidhat",
+   "parts": [
+    [
+     112,
+     1,
+     4
+    ],
+    [
+     113,
+     1,
+     5
+    ],
+    [
+     114,
+     1,
+     6
+    ]
+   ],
+   "hook": "المعوذات.. حصّن نفسك قبل النوم",
+   "place": "الإخلاص والفلق والناس | كاملة",
+   "tag": "#المعوذات",
+   "paintings": [
+    "File:Bierstadt Albert Sunset in the Yosemite Valley.jpg",
+    "File:Bierstadt Albert Sunset in the Rockies.jpg",
+    "File:Thomas Moran - The Golden Hour - Google Art Project.jpg"
+   ]
+  },
+  {
+   "id": "baqarah-end",
+   "parts": [
+    [
+     2,
+     285,
+     286
+    ]
+   ],
+   "hook": "خواتيم سورة البقرة",
+   "place": "سورة البقرة | الآيات ٢٨٥ - ٢٨٦",
+   "tag": "#سورة_البقرة",
+   "paintings": [
+    "File:Albert Bierstadt - Sunset on the Coast (1866).jpg",
+    "File:Sunset Glow on Mt Tamalpais by William Keith, 1896.jpg",
+    "File:Greenwood Lake Autumn on the Hudson-Jasper Francis Cropsey-1875.jpg"
+   ]
+  },
+  {
+   "id": "fatiha",
+   "parts": [
+    [
+     1,
+     1,
+     7
+    ]
+   ],
+   "hook": "سورة الفاتحة",
+   "place": "سورة الفاتحة | كاملة",
+   "tag": "#سورة_الفاتحة",
+   "paintings": [
+    "File:Albert Bierstadt - Island Lake, Wind River Range, Wyoming.jpg",
+    "File:Albert Bierstadt - Lake in the Sierra Nevada (1867).jpg",
+    "File:Bierstadt Albert Canadian Rockies Lake Louise.jpg"
+   ]
+  },
+  {
+   "id": "kahf",
+   "parts": [
+    [
+     18,
+     1,
+     10
+    ]
+   ],
+   "hook": "العشر الأوائل من سورة الكهف",
+   "place": "سورة الكهف | الآيات ١ - ١٠",
+   "tag": "#سورة_الكهف",
+   "paintings": [
+    "File:Thomas Hill - Yosemite Valley (1876).jpg",
+    "File:Albert Bierstadt - Rocky Mountain Landscape - Google Art Project.jpg",
+    "File:Thomas Moran - The Three Tetons.jpg"
+   ]
+  }
+ ]
+}
