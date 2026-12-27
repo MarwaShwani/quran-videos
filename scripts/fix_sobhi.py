@@ -21,6 +21,9 @@ import build  # noqa: E402
 import design_words as dw  # noqa: E402
 
 SOBHI = "https://cdn.mp3quran.net/audio/islam-sobhi/r1/{:03d}.mp3"
+# Surahs missing from his mp3quran set, tried in order on sites that carry his recitation.
+SOBHI_OTHER = {65: ["https://media.way2quran.com/islam-sobhi/hafs-an-asim/065.mp3",
+                    "https://portalquran.com/file/islam/065.mp3"]}
 # Basmala cut from Sobhi's Al-Fatiha file (his surah files start without it).
 BAS_START, BAS_END, BAS_GAIN_DB = 6.72, 12.10, -3.5
 BAS_WORDS = [6.87, 7.32, 7.92, 9.10]
@@ -121,15 +124,22 @@ def main():
     for n in {1, s}:
         p = work / f"sobhi_{n:03d}.mp3"
         if not p.exists():
-            build.download(SOBHI.format(n), p)
+            urls = SOBHI_OTHER.get(n) or [SOBHI.format(n)]
+            for i, url in enumerate(urls):
+                try:
+                    build.download(url, p, tries=3)
+                    log(f"surah {n} audio from {url}")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log(f"  {url} failed: {e}")
+                    if i == len(urls) - 1:
+                        raise
     x = load_f32(work / f"sobhi_{s:03d}.mp3")
     log(f"surah file {len(x) / SR:.1f}s")
-    if A != 1:
-        raise SystemExit("only clips that start at ayah 1 are supported for now "
-                         "(Sobhi has no ayah timings to find a later start)")
-
     # words
-    ayahs = [(a, dw.ayah_words(build.get_json, s, a)) for a in range(A, B + 1)]
+    # Align from ayah 1 even when the clip starts later: he has no ayah timings, and the
+    # aligner needs the text of everything it hears before the clip.
+    ayahs = [(a, dw.ayah_words(build.get_json, s, a)) for a in range(1, B + 1)]
     words = [w for _, ws in ayahs for w in ws]
     est = min(len(x) / SR, 40 + 2.2 * len(words))
     ali = align(x, words, est)
@@ -142,16 +152,20 @@ def main():
         for w, (st, en, sc) in zip(ws, al):
             flag = "  <-- check" if sc < 0.25 or en - st > 3.0 else ""
             log(f"{s}:{a} {st:7.2f} {en:7.2f} {sc:.2f} {w}{flag}")
+    skipped = [p for p in per_ayah if p[0] < A]
+    per_ayah = [p for p in per_ayah if p[0] >= A]
     last_end = per_ayah[-1][2][-1][1]
     cut_end = speech_end(x, last_end)
-    first = max(0.0, ali[0][0] - 0.15)
+    first = max(0.0, per_ayah[0][2][0][0] - 0.15)
+    if skipped:  # never start inside the last word of the ayah before the clip
+        first = max(first, skipped[-1][2][-1][1] + 0.02)
     log(f"recitation {first:.2f} -> {cut_end:.2f}")
 
     # assemble audio: basmala + ayat
     wav = work / "audio.wav"
     bas_len = 0.0
     items = []
-    if not args.no_basmala and s not in (1, 9):
+    if A == 1 and not args.no_basmala and s not in (1, 9):
         bas_len = BAS_END - BAS_START + 0.15
         fc = (f"[0:a]atrim={BAS_START}:{BAS_END},asetpts=PTS-STARTPTS,volume={BAS_GAIN_DB}dB,"
               f"afade=t=out:st={BAS_END - BAS_START - 0.35}:d=0.35,apad=pad_dur=0.15[b];"

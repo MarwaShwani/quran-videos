@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       surah: {description: "Surah number", required: true}
-      from_ayah: {description: "First ayah (must be 1 for now)", default: "1"}
+      from_ayah: {description: "First ayah", default: "1"}
       to_ayah: {description: "Last ayah", required: true}
       label: {description: "Text at the top of the video (hook or surah name)", required: true}
       painting: {description: "Painting title (part of it) to reuse", default: ""}
@@ -42,4 +42,4 @@ jobs:
           TAG="sobhi-fix-r${{ github.run_number }}"
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --title "Sobhi fix ${{ inputs.surah }}:${{ inputs.from_ayah }}-${{ inputs.to_ayah }}" \
             --notes "Re-made with Islam Sobhi's recitation because the TikTok post went out muted." \
-            out/*.mp4 out/alignment.json out/fix.log
+            out/*.mp4 out/alignment.json out/fix.log out/work/audio.wav
