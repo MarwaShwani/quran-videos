@@ -1,0 +1,63 @@
+name: Build Islam Sobhi set
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["sobhi_set.json", "scripts/sobhi_set.py", ".github/workflows/sobhi-set.yml"]
+permissions:
+  contents: write
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [kursi, muawwidhat, baqarah-end, fatiha, kahf]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install tools
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
+          pip install -q pillow requests arabic-reshaper python-bidi numpy uroman
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Get painting library
+        run: |
+          mkdir -p paintings
+          gh release download paintings -D paintings -R "$GITHUB_REPOSITORY"
+      - name: Build clip
+        run: |
+          set -o pipefail
+          mkdir -p out
+          python -u scripts/sobhi_set.py --id "${{ matrix.id }}" --library paintings --out out 2>&1 | tee "out/${{ matrix.id }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clip-${{ matrix.id }}
+          path: |
+            out/*.mp4
+            out/*.json
+            out/*.log
+          compression-level: 0
+  publish:
+    needs: clip
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - name: Publish release
+        run: |
+          TAG="sobhi-set-r${{ github.run_number }}"
+          pip install -q pillow requests numpy
+          python scripts/sobhi_set.py --manifest --out out --tag "$TAG" --repo "$GITHUB_REPOSITORY"
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Islam Sobhi set r${{ github.run_number }}" \
+            --notes "Well-known passages in Islam Sobhi's voice, for the 23:30 slot." out/*.mp4 out/*.json out/*.log
