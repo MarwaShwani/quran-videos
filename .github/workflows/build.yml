@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "Khatma clips to build (posted 10:00)"
+        description: "Khatma clips to build (posted 16:30)"
         default: "20"
       featured:
-        description: "Featured clips to build (posted 20:00)"
-        default: "20"
+        description: "Featured clips to build (cancelled 30 Dec 2026, keep 0)"
+        default: "0"
       start_date:
         description: "Date of the first post, YYYY-MM-DD (empty = tomorrow, Baghdad time)"
         default: ""
@@ -16,7 +16,7 @@ on:
         description: "Skip publish slots before this time, e.g. 2026-10-08T15:30:00+03:00"
         default: ""
   schedule:
-    # Every Friday 04:00 UTC = 07:00 Baghdad: 20 khatma + 20 featured clips (40 videos).
+    # Every Friday 04:00 UTC = 07:00 Baghdad: 20 khatma clips, no featured (Marwa, 30 Dec 2026).
     - cron: "0 4 * * 5"
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
           COUNT="${{ github.event.inputs.count }}"
           if [ -z "$COUNT" ]; then COUNT=20; fi
           FEAT="${{ github.event.inputs.featured }}"
-          if [ -z "$FEAT" ]; then FEAT=20; fi
+          if [ -z "$FEAT" ]; then FEAT=0; fi
           echo "featured=$FEAT" >> "$GITHUB_OUTPUT"
           echo "start=$START" >> "$GITHUB_OUTPUT"
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
