@@ -46,10 +46,10 @@ jobs:
           sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
           pip install -q pillow requests arabic-reshaper python-bidi
 
-      - name: Get painting library
+      - name: Get scene library
         run: |
-          mkdir -p paintings
-          gh release download paintings -D paintings -R "$GITHUB_REPOSITORY" || echo "No paintings yet - they will be downloaded"
+          mkdir -p scenes
+          gh release download scenes -D scenes -R "$GITHUB_REPOSITORY" || echo "No scenes yet - they will be prepared"
 
       - name: Decide batch
         id: batch
@@ -75,19 +75,19 @@ jobs:
           python -u scripts/build.py \
             --count "${{ steps.batch.outputs.count }}" \
             --featured "${{ steps.batch.outputs.featured }}" \
-            --library paintings \
+            --library scenes \
             --start-date "${{ steps.batch.outputs.start }}" \
             --tag "${{ steps.batch.outputs.tag }}" \
             --not-before "${{ github.event.inputs.not_before }}" 2>&1 | tee build.log
 
-      - name: Save painting library (when it changed)
+      - name: Save scene library (when it changed)
         if: always()
         run: |
-          if [ -f paintings/.new ]; then
-            gh release delete paintings -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-            gh release create paintings -R "$GITHUB_REPOSITORY" --title "Painting library" \
-              --notes "Public-domain landscape paintings from Wikimedia Commons. See paintings_lib.json for titles and links." \
-              paintings/*.jpg paintings/paintings_lib.json
+          if [ -f scenes/.new ]; then
+            gh release view scenes -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+              gh release create scenes -R "$GITHUB_REPOSITORY" --prerelease --title "Scene library" \
+                --notes "Looping window-light scenes made from Pixabay clips and photos. See scenes.json for the source pages."
+            gh release upload scenes scenes/scene_*.mp4 --clobber -R "$GITHUB_REPOSITORY"
           fi
 
       - name: Publish batch
@@ -95,7 +95,7 @@ jobs:
           TAG="${{ steps.batch.outputs.tag }}"
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
             --title "Videos from ${{ steps.batch.outputs.start }}" \
-            --notes "Quran clips, word-by-word text. Recitation by Sheikh AbdulBaset AbdulSamad (Murattal). Backgrounds: public-domain paintings (Wikimedia Commons)." \
+            --notes "Quran clips, word-by-word text. Recitation by Sheikh AbdulBaset AbdulSamad (Murattal). Backgrounds: window-light scenes (Pixabay)." \
             out/*.mp4 out/manifest.json
           mkdir -p manifests
           cp out/manifest.json "manifests/$TAG.json"
