@@ -24,6 +24,7 @@ ROOT = dw.ROOT
 TARGET_LUMA = 62         # mean brightness (0-255) a scene is graded down to
 PHOTO_LOOP = 24          # seconds of the breathing zoom on a photo
 XF = 1.0                 # cross-fade that hides the loop point of a clip
+SHADE = 150              # strength (0-255) of the dark cloud behind the words
 WARM = (255, 246, 228)   # text colour
 
 GRADE = ("eq=gamma={g:.3f}:saturation=0.92,colorbalance=rs=0.03:bs=-0.04:rm=0.03:bm=-0.03,"
@@ -171,6 +172,14 @@ def _tint(spr):
     return Image.merge("RGBA", [c.point(lambda v, k=k: v * k // 255) for c, k in zip((r, g, b), WARM)] + [a])
 
 
+def _shade():
+    """Soft dark cloud behind the word stack, so words stay readable over a bright window."""
+    m = Image.new("L", (W // 8, H // 8), 0)
+    cy = dw.Y_NEWEST - dw.GAP
+    dw.ImageDraw.Draw(m).ellipse([c // 8 for c in (190, cy - 390, W - 190, cy + 390)], fill=SHADE)
+    return m.filter(dw.ImageFilter.GaussianBlur(17)).resize((W, H), Image.BICUBIC)
+
+
 def render(clip, scene, lib, items, wav, a_dur, out_path, handle, label, log):
     """Same timing rules as design_words.render: no silent lead-in, no fades."""
     trim = min(max(0.0, (items[0]["t"] - 0.2) if items else 0.0), 2.5)
@@ -181,9 +190,10 @@ def render(clip, scene, lib, items, wav, a_dur, out_path, handle, label, log):
     label_spr = _tint(dw._sprite(label, dw._font(dw.FONT_BOLD, 52), glow=8)) if label else None
     handle_spr = (dw._with_alpha(_tint(dw._sprite(handle, dw._font(dw.FONT_REG, 36), glow=6,
                                                   direction="ltr")), 0.7) if handle else None)
+    shade = _shade()
     size = W * H * 3
     src = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-i",
-                            str(pathlib.Path(lib) / scene["file"]), "-frames:v", str(n),
+                            str(pathlib.Path(lib) / scene["file"]), "-vf", "hqdn3d=3:2:8:8", "-frames:v", str(n),
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -200,6 +210,7 @@ def render(clip, scene, lib, items, wav, a_dur, out_path, handle, label, log):
         if len(buf) < size:
             raise SystemExit(f"scene {scene['id']} ended early at frame {f}")
         frame = Image.frombytes("RGB", (W, H), buf)
+        frame.paste((0, 0, 0), (0, 0), shade)
         t = f / FPS
         while k + 1 < len(starts) and starts[k + 1] <= t:
             k += 1
