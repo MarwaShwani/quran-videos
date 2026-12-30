@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "Khatma clips to build (posted 16:30)"
+        description: "Khatma clips to build (posted 10:00 and 16:30)"
         default: "20"
       featured:
         description: "Featured clips to build (cancelled 30 Dec 2026, keep 0)"

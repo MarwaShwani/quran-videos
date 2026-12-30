@@ -30,12 +30,14 @@
   },
   "schedule": {
     "timezone": "Asia/Baghdad",
-    "posts_per_day": 1,
+    "posts_per_day": 2,
     "times": [
+      "10:00",
       "16:30"
     ],
-    "_note": "Marwa, 30 Dec 2026: publish only twice a day and cancel the featured (Mukhtarat) posts. 16:30 = next part of the sequential khatma (built here, 20 clips every Friday). 23:30 = the Islam Sobhi set (manifests/sobhi-set.json), a fixed 15-video loop scheduled by the Friday task, not built here. History: khatma at 10:00, then 16:52 from 5 Dec 2026; featured at 20:00 until 30 Dec 2026.",
+    "_note": "Marwa, 30 Dec 2026: the khatma posts twice a day, 10:00 (morning peak, Metricool best-time data) and 16:30, in verse order; 20 khatma clips are built every Friday. 23:30 = the Islam Sobhi set (manifests/sobhi-set.json), a fixed 15-video loop scheduled by the Friday task, not built here. Featured (Mukhtarat) cancelled 30 Dec 2026. History: khatma at 10:00, then 16:52 from 5 Dec 2026, 16:30 only from 30 Dec 2026.",
     "slots": {
+      "10:00": "khatma",
       "16:30": "khatma",
       "23:30": "sobhi-loop (not built)"
     }
