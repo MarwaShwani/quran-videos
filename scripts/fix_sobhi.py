@@ -194,13 +194,20 @@ def main():
 
     # painting + render
     lib = pathlib.Path(args.library).resolve()
-    library = dw.load_paintings(lib, build.session, log)
-    pick = [p for p in library if args.painting and args.painting in p["title"]]
-    painting = pick[0] if pick else library[0]
-    log("painting:", painting["title"])
+    if args.painting.startswith("scene:"):      # window-light design
+        import design_scenes as design
+        sid = args.painting.split(":", 1)[1].strip()
+        painting = next(s for s in design.load_scenes(lib, build.session, log) if str(s["id"]) == sid)
+        log("scene:", sid)
+    else:
+        design = dw
+        library = dw.load_paintings(lib, build.session, log)
+        pick = [p for p in library if args.painting and args.painting in p["title"]]
+        painting = pick[0] if pick else library[0]
+        log("painting:", painting["title"])
     name = f"sobhi_{s:03d}_{A:03d}-{B:03d}.mp4"
     clip = {"surah_number": s, "from_ayah": A, "to_ayah": B}
-    secs = dw.render(clip, painting, lib, items, wav, a_dur, out / name,
+    secs = design.render(clip, painting, lib, items, wav, a_dur, out / name,
                      build.CONFIG.get("overlay", {}).get("handle"), args.label, log)
     (out / "alignment.json").write_text(json.dumps(
         {"file": name, "seconds": secs, "items": items,

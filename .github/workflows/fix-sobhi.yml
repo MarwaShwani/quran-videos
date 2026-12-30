@@ -6,7 +6,7 @@ on:
       from_ayah: {description: "First ayah", default: "1"}
       to_ayah: {description: "Last ayah", required: true}
       label: {description: "Text at the top of the video (hook or surah name)", required: true}
-      painting: {description: "Painting title (part of it) to reuse", default: ""}
+      painting: {description: "Background to reuse: part of a painting title, or scene:ID (background.scene in the manifest)", default: ""}
 permissions:
   contents: write
 jobs:
@@ -29,8 +29,13 @@ jobs:
       - name: Get painting library
         run: |
           mkdir -p paintings
-          gh release download paintings -D paintings -R "$GITHUB_REPOSITORY" || echo "No paintings yet"
+          case "${{ inputs.painting }}" in
+            scene:*) gh release download scenes -D paintings -R "$GITHUB_REPOSITORY" ;;
+            *) gh release download paintings -D paintings -R "$GITHUB_REPOSITORY" || echo "No paintings yet" ;;
+          esac
       - name: Build Sobhi clip
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PEXELS_API_KEY }}
         run: |
           set -o pipefail
           mkdir -p out

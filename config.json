@@ -135,7 +135,7 @@
   "overlay": {
     "handle": "@sadaqajaree"
   },
-  "design": "painting_words",
+  "design": "window_light",
   "featured": {
     "_note": "Played in order at 20:00, then repeated from the top (with a different hashtag set). Each entry: parts = [[surah, from_ayah, to_ayah], ...], hook = on-screen title and first caption line.",
     "max_seconds": 120,

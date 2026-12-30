@@ -557,7 +557,7 @@ def main():
                     help="build the clip(s) without saving the reading position")
     ap.add_argument("--design", default="", help="override config design")
     ap.add_argument("--painting", type=int, default=-1,
-                    help="force this painting index (preview)")
+                    help="force this painting or scene index (preview)")
     args = ap.parse_args()
 
     out, work, lib = (pathlib.Path(p).resolve() for p in (args.out, args.work, args.library))
@@ -579,6 +579,11 @@ def main():
         import design_words as dw
         library = dw.load_paintings(lib, session, log)
         dw.contact_sheet(library, lib, out / "paintings_sheet.jpg") if args.preview else None
+    elif design == "window_light":
+        import design_scenes as ds
+        import design_words as dw
+        library = ds.load_scenes(lib, session, log)
+        ds.contact_sheet(library, lib, out / "scenes_sheet.jpg") if args.preview else None
     else:
         library = load_library(lib)
     repo = os.environ.get("GITHUB_REPOSITORY", "OWNER/REPO")
@@ -616,6 +621,19 @@ def main():
                              CONFIG.get("overlay", {}).get("handle"), label, log)
             credit = {"source": "Wikimedia Commons (public domain)", "page": bg.get("page"),
                       "title": bg.get("title")}
+        elif design == "window_light":
+            pi = args.painting if args.painting >= 0 and i == 0 else state.get("next_scene", 0)
+            bg = library[pi % len(library)]
+            if not (args.painting >= 0 and i == 0):
+                state["next_scene"] = state.get("next_scene", 0) + 1
+            wav, a_dur = concat_audio(clip, work)
+            rid = rec_ids[block][clip["style"]]
+            durs = [audios[block][clip["style"]].dur(s, a) for s, a, _ in clip["keys"]]
+            items = dw.build_items(clip, clip["keys"], durs, get_json, rid)
+            label = clip["hook"] if kind == "featured" else f"سورة {clip['surah_name']}"
+            secs = ds.render(clip, bg, lib, items, wav, a_dur, out / name,
+                             CONFIG.get("overlay", {}).get("handle"), label, log)
+            credit = {"source": "Pixabay", "page": bg.get("page"), "scene": bg["id"]}
         else:
             bg = library[state["next_background"] % len(library)]
             state["next_background"] = state["next_background"] + 1
