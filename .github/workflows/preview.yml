@@ -5,10 +5,31 @@ on:
       painting:
         description: "Painting index to use (-1 = normal rotation)"
         default: "-1"
+      mode:
+        description: "preview = build sample clips; discover = contact sheets of theme scenes"
+        default: "preview"
 permissions:
   contents: write
 jobs:
+  discover:
+    if: github.event.inputs.mode == 'discover'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow requests
+      - run: python -u scripts/discover_scenes.py out
+      - run: |
+          gh release delete theme-candidates -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create theme-candidates -R "$GITHUB_REPOSITORY" --prerelease --title "Theme scene candidates" \
+            --notes "Contact sheets used to pick scenes for the window-light theme." out/*
   preview:
+    if: github.event.inputs.mode != 'discover'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
