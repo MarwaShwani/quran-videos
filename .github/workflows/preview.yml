@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       painting:
-        description: "Painting index to use (-1 = normal rotation)"
+        description: "Scene index for the first clip (-1 = normal rotation)"
         default: "-1"
       mode:
         description: "preview = build sample clips; discover = contact sheets of theme scenes"
@@ -45,28 +45,30 @@ jobs:
           sudo apt-get install -y -qq ffmpeg libraqm0 libfribidi0 libharfbuzz0b
           pip install -q pillow requests arabic-reshaper python-bidi
           python -c "from PIL import features; print('raqm', features.check('raqm'))"
-      - name: Get painting library
+      - name: Get scene library
         run: |
-          mkdir -p paintings
-          gh release download paintings -D paintings -R "$GITHUB_REPOSITORY" || echo "No paintings yet"
+          mkdir -p scenes
+          gh release download scenes -D scenes -R "$GITHUB_REPOSITORY" || echo "No scenes yet"
       - name: Build preview
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY || secrets.PEXELS_API_KEY }}
         run: |
           set -o pipefail
-          python -u scripts/build.py --preview --design painting_words --count 1 --featured 1 \
+          python -u scripts/build.py --preview --design window_light --count 2 --featured 0 \
             --painting "${{ github.event.inputs.painting }}" \
             --start-date "$(TZ=Asia/Baghdad date -d tomorrow +%F)" --tag preview \
-            --library paintings --out out 2>&1 | tee build.log
-      - name: Save painting library
+            --library scenes --out out 2>&1 | tee build.log
+      - name: Save scene library (when it changed)
         if: always()
         run: |
-          if [ -f paintings/.new ]; then
-            gh release delete paintings -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-            gh release create paintings -R "$GITHUB_REPOSITORY" --title "Painting library" \
-              --notes "Public-domain landscape paintings from Wikimedia Commons. See paintings_lib.json for titles and links." \
-              paintings/*.jpg paintings/paintings_lib.json
+          if [ -f scenes/.new ]; then
+            gh release view scenes -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+              gh release create scenes -R "$GITHUB_REPOSITORY" --prerelease --title "Scene library" \
+                --notes "Looping window-light scenes made from Pixabay clips and photos. See scenes.json for the source pages."
+            gh release upload scenes scenes/scene_*.mp4 --clobber -R "$GITHUB_REPOSITORY"
           fi
       - name: Publish preview
         run: |
           gh release delete preview -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create preview -R "$GITHUB_REPOSITORY" --prerelease --title "Design preview" \
-            --notes "Preview of the new design (not scheduled)." out/*.mp4 out/*.jpg out/manifest.json build.log
+            --notes "Preview of the window-light design (not scheduled)." out/*.mp4 out/*.jpg out/manifest.json build.log
