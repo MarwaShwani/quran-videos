@@ -2,118 +2,16 @@
  "_note": "Scenes of the window-light theme (Pixabay licence; none flagged as AI-generated, none with people). x = horizontal centre of the 9:16 crop.",
  "scenes": [
   {
-   "id": 256249,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-256249/"
-  },
-  {
-   "id": 122355,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-122355/"
-  },
-  {
-   "id": 254592,
-   "kind": "video",
-   "x": 0.62,
-   "page": "https://pixabay.com/videos/id-254592/"
-  },
-  {
-   "id": 180794,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-180794/"
-  },
-  {
-   "id": 126920,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-126920/"
-  },
-  {
-   "id": 236631,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-236631/"
-  },
-  {
-   "id": 131330,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-131330/"
-  },
-  {
-   "id": 166644,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-166644/"
-  },
-  {
-   "id": 173536,
-   "kind": "video",
-   "x": 0.35,
-   "page": "https://pixabay.com/videos/id-173536/"
-  },
-  {
-   "id": 186863,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-186863/"
-  },
-  {
-   "id": 247585,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-247585/"
-  },
-  {
-   "id": 333203,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-333203/"
-  },
-  {
-   "id": 266972,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-266972/"
-  },
-  {
-   "id": 217105,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-217105/"
-  },
-  {
-   "id": 257394,
-   "kind": "video",
-   "x": 0.75,
-   "page": "https://pixabay.com/videos/id-257394/"
-  },
-  {
-   "id": 200756,
-   "kind": "video",
-   "x": 0.55,
-   "page": "https://pixabay.com/videos/id-200756/"
-  },
-  {
-   "id": 200850,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-200850/"
-  },
-  {
-   "id": 128321,
-   "kind": "video",
-   "x": 0.5,
-   "page": "https://pixabay.com/videos/id-128321/"
-  },
-  {
    "id": 1758273,
    "kind": "photo",
    "x": 0.5,
    "page": "https://pixabay.com/photos/window-light-inside-ankara-1758273/"
+  },
+  {
+   "id": 256249,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-256249/"
   },
   {
    "id": 3843851,
@@ -122,40 +20,10 @@
    "page": "https://pixabay.com/photos/nasir-al-mulk-mosque-shiraz-iran-3843851/"
   },
   {
-   "id": 3916687,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/balcony-sunset-sea-clouds-sunrise-3916687/"
-  },
-  {
-   "id": 4867427,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/room-with-a-view-seas-ocean-view-4867427/"
-  },
-  {
-   "id": 1572010,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/sunrise-curtains-shine-window-room-1572010/"
-  },
-  {
-   "id": 3504921,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-house-room-interior-glass-3504921/"
-  },
-  {
-   "id": 2564146,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/house-architecture-room-curtain-2564146/"
-  },
-  {
-   "id": 5020995,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-masonry-castle-fortress-5020995/"
+   "id": 173536,
+   "kind": "video",
+   "x": 0.35,
+   "page": "https://pixabay.com/videos/id-173536/"
   },
   {
    "id": 5376978,
@@ -164,76 +32,16 @@
    "page": "https://pixabay.com/photos/bahrain-manama-mosque-pray-5376978/"
   },
   {
-   "id": 4206409,
+   "id": 1572010,
    "kind": "photo",
    "x": 0.5,
-   "page": "https://pixabay.com/photos/ramadan-quran-candle-islam-islamic-4206409/"
+   "page": "https://pixabay.com/photos/sunrise-curtains-shine-window-room-1572010/"
   },
   {
-   "id": 5759997,
+   "id": 3916687,
    "kind": "photo",
    "x": 0.5,
-   "page": "https://pixabay.com/photos/window-mosque-architecture-islam-5759997/"
-  },
-  {
-   "id": 8539771,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/couch-rusty-floor-loft-window-8539771/"
-  },
-  {
-   "id": 2732832,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-the-entrance-of-light-2732832/"
-  },
-  {
-   "id": 4534056,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/stairs-window-architecture-design-4534056/"
-  },
-  {
-   "id": 2714594,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-curtain-white-2714594/"
-  },
-  {
-   "id": 2461303,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-wooden-curtain-retro-2461303/"
-  },
-  {
-   "id": 6579657,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/tea-cup-window-relax-raindrops-6579657/"
-  },
-  {
-   "id": 4716573,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/morocco-casablanca-mosque-muslim-4716573/"
-  },
-  {
-   "id": 3634335,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-display-home-interior-3634335/"
-  },
-  {
-   "id": 358774,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-chair-lake-outlook-idyllic-358774/"
-  },
-  {
-   "id": 2042745,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/mosque-abu-dhabi-white-mosque-2042745/"
+   "page": "https://pixabay.com/photos/balcony-sunset-sea-clouds-sunrise-3916687/"
   },
   {
    "id": 2435391,
@@ -242,46 +50,136 @@
    "page": "https://pixabay.com/photos/morocco-mosque-architecture-gallery-2435391/"
   },
   {
+   "id": 254592,
+   "kind": "video",
+   "x": 0.62,
+   "page": "https://pixabay.com/videos/id-254592/"
+  },
+  {
+   "id": 2732832,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/window-the-entrance-of-light-2732832/"
+  },
+  {
+   "id": 333203,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-333203/"
+  },
+  {
+   "id": 2564146,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/house-architecture-room-curtain-2564146/"
+  },
+  {
+   "id": 4867427,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/room-with-a-view-seas-ocean-view-4867427/"
+  },
+  {
+   "id": 4206409,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/ramadan-quran-candle-islam-islamic-4206409/"
+  },
+  {
+   "id": 126920,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-126920/"
+  },
+  {
+   "id": 2714594,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/window-curtain-white-2714594/"
+  },
+  {
+   "id": 5759997,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/window-mosque-architecture-islam-5759997/"
+  },
+  {
+   "id": 180794,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-180794/"
+  },
+  {
+   "id": 3504921,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/window-house-room-interior-glass-3504921/"
+  },
+  {
+   "id": 4716573,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/morocco-casablanca-mosque-muslim-4716573/"
+  },
+  {
+   "id": 217105,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-217105/"
+  },
+  {
+   "id": 2042745,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/mosque-abu-dhabi-white-mosque-2042745/"
+  },
+  {
+   "id": 200850,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-200850/"
+  },
+  {
+   "id": 257394,
+   "kind": "video",
+   "x": 0.75,
+   "page": "https://pixabay.com/videos/id-257394/"
+  },
+  {
+   "id": 8539771,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/couch-rusty-floor-loft-window-8539771/"
+  },
+  {
+   "id": 247585,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-247585/"
+  },
+  {
+   "id": 6579657,
+   "kind": "photo",
+   "x": 0.5,
+   "page": "https://pixabay.com/photos/tea-cup-window-relax-raindrops-6579657/"
+  },
+  {
+   "id": 236631,
+   "kind": "video",
+   "x": 0.5,
+   "page": "https://pixabay.com/videos/id-236631/"
+  },
+  {
+   "id": 200756,
+   "kind": "video",
+   "x": 0.55,
+   "page": "https://pixabay.com/videos/id-200756/"
+  },
+  {
    "id": 4835988,
    "kind": "photo",
    "x": 0.5,
    "page": "https://pixabay.com/photos/tree-england-castle-ruin-window-4835988/"
-  },
-  {
-   "id": 740351,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-drapes-old-light-room-740351/"
-  },
-  {
-   "id": 4433441,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/ambrazura-hole-strzelniczy-castle-4433441/"
-  },
-  {
-   "id": 3624018,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-landscape-window-castle-3624018/"
-  },
-  {
-   "id": 7850873,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/window-window-sill-architecture-7850873/"
-  },
-  {
-   "id": 1439051,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/chair-hotel-vintage-retro-old-1439051/"
-  },
-  {
-   "id": 8516916,
-   "kind": "photo",
-   "x": 0.5,
-   "page": "https://pixabay.com/photos/flowers-bouquet-window-dry-winter-8516916/"
   }
  ]
 }

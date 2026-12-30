@@ -13,6 +13,7 @@ import os
 import pathlib
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageEnhance, ImageStat
 
@@ -83,7 +84,7 @@ def prepare_photo(raw, x, out):
     p = subprocess.Popen([str(c) for c in
                           ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", FPS, "-i", "-",
-                           "-vf", GRADE.format(g=g) + ",noise=alls=5:allf=t", *_encode_args(out)]],
+                           "-vf", GRADE.format(g=g), *_encode_args(out)]],
                          stdin=subprocess.PIPE)
     n = PHOTO_LOOP * FPS
     for f in range(n):
@@ -115,33 +116,34 @@ def _source_url(session, s):
     return (min(tall, key=lambda v: v["height"]) if tall else max(vs, key=lambda v: v["height"]))["url"]
 
 
+def _prepare(s, lib, session, log):
+    raw, tmp = lib / f"raw_{s['id']}", lib / f"tmp_{s['id']}.mp4"
+    try:
+        r = session.get(_source_url(session, s), timeout=300)
+        r.raise_for_status()
+        raw.write_bytes(r.content)
+        (prepare_video if s["kind"] == "video" else prepare_photo)(raw, s["x"], tmp)
+        tmp.rename(lib / f"scene_{s['id']}.mp4")
+        (lib / ".new").write_text("1")
+        log(f"  prepared scene {s['id']} ({s['kind']})")
+    except Exception as e:  # noqa: BLE001  one bad scene must not stop the batch
+        detail = str(e)[-300:] if isinstance(e, RuntimeError) else ""   # other errors may show the key
+        log(f"  skip scene {s['id']}: {type(e).__name__} {detail}")
+    finally:
+        raw.unlink(missing_ok=True)
+        tmp.unlink(missing_ok=True)
+
+
 def load_scenes(lib, session, log):
     """Prepare any scene that is not in lib yet; return the usable ones in order."""
     lib = pathlib.Path(lib)
     lib.mkdir(parents=True, exist_ok=True)
-    out = []
-    for s in json.loads((ROOT / "scenes.json").read_text(encoding="utf-8"))["scenes"]:
-        name = f"scene_{s['id']}.mp4"
-        if not (lib / name).exists():
-            raw = lib / f"raw_{s['id']}"
-            tmp = lib / f"tmp_{s['id']}.mp4"
-            try:
-                r = session.get(_source_url(session, s), timeout=300)
-                r.raise_for_status()
-                raw.write_bytes(r.content)
-                (prepare_video if s["kind"] == "video" else prepare_photo)(raw, s["x"], tmp)
-                tmp.rename(lib / name)
-                (lib / ".new").write_text("1")
-                log(f"  prepared scene {s['id']} ({s['kind']})")
-            except Exception as e:  # noqa: BLE001  one bad scene must not stop the batch
-                log(f"  skip scene {s['id']}: {type(e).__name__} {str(e)[-300:]}"
-                    if isinstance(e, RuntimeError) else f"  skip scene {s['id']}: {type(e).__name__}")
-                continue
-            finally:
-                raw.unlink(missing_ok=True)
-                tmp.unlink(missing_ok=True)
-            time.sleep(1)
-        out.append({**s, "file": name})
+    scenes = json.loads((ROOT / "scenes.json").read_text(encoding="utf-8"))["scenes"]
+    todo = [s for s in scenes if not (lib / f"scene_{s['id']}.mp4").exists()]
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(lambda s: _prepare(s, lib, session, log), todo))
+    out = [{**s, "file": f"scene_{s['id']}.mp4"} for s in scenes
+           if (lib / f"scene_{s['id']}.mp4").exists()]
     if not out:
         raise SystemExit("No scenes available")
     log(f"Scene library: {len(out)} scenes")
