@@ -1,86 +1,46 @@
-run: 51777120200  job status: success  Fri Dec 25 12:06:40 UTC 2026
-Start position: {'next_surah': 2, 'next_ayah': 142, 'next_background': 60, 'clips_made': 252, 'khatmas_completed': 0, 'next_painting': 192, 'khatma_clips': 156, 'next_featured': 83}
-Design: painting_words
+run: 53137003418  job status: success  Fri Jan  1 12:27:29 UTC 2027
+Start position: {'next_surah': 2, 'next_ayah': 164, 'next_background': 60, 'clips_made': 292, 'khatmas_completed': 0, 'next_painting': 232, 'khatma_clips': 176, 'next_featured': 103}
+Design: window_light
 Reciter (reciter): الشيخ عبدالباسط عبدالصمد {'mujawwad': 1, 'murattal': 2}
-  rendered 1162 frames in 64s
-[1/40] khatma 002_142-142.mp4  38.7s  2026-12-26T16:52:00+03:00
-  rendered 2333 frames in 128s
-[2/40] khatma 002_143-143.mp4  77.8s  2026-12-26T20:00:00+03:00
-  rendered 1783 frames in 101s
-[3/40] khatma 002_144-144.mp4  59.4s  2026-12-27T16:52:00+03:00
-  rendered 1602 frames in 86s
-[4/40] khatma 002_145-145.mp4  53.4s  2026-12-27T20:00:00+03:00
-  rendered 846 frames in 49s
-[5/40] khatma 002_146-146.mp4  28.2s  2026-12-28T16:52:00+03:00
-  rendered 335 frames in 19s
-[6/40] khatma 002_147-147.mp4  11.2s  2026-12-28T20:00:00+03:00
-  rendered 919 frames in 52s
-[7/40] khatma 002_148-148.mp4  30.6s  2026-12-29T16:52:00+03:00
-  rendered 790 frames in 44s
-[8/40] khatma 002_149-149.mp4  26.3s  2026-12-29T20:00:00+03:00
-  rendered 1733 frames in 94s
-[9/40] khatma 002_150-150.mp4  57.7s  2026-12-30T16:52:00+03:00
-  rendered 1254 frames in 72s
-[10/40] khatma 002_151-151.mp4  41.8s  2026-12-30T20:00:00+03:00
-  rendered 957 frames in 53s
-[11/40] khatma 002_152-153.mp4  31.9s  2026-12-31T16:52:00+03:00
-  rendered 631 frames in 36s
-[12/40] khatma 002_154-154.mp4  21.0s  2026-12-31T20:00:00+03:00
-  rendered 779 frames in 46s
-[13/40] khatma 002_155-155.mp4  26.0s  2027-01-01T16:52:00+03:00
-  rendered 639 frames in 36s
-[14/40] khatma 002_156-156.mp4  21.3s  2027-01-01T20:00:00+03:00
-  rendered 546 frames in 30s
-[15/40] khatma 002_157-157.mp4  18.2s  2027-01-02T16:52:00+03:00
-  rendered 1131 frames in 62s
-[16/40] khatma 002_158-158.mp4  37.7s  2027-01-02T20:00:00+03:00
-  rendered 1244 frames in 71s
-[17/40] khatma 002_159-159.mp4  41.5s  2027-01-03T16:52:00+03:00
-  rendered 608 frames in 34s
-[18/40] khatma 002_160-160.mp4  20.3s  2027-01-03T20:00:00+03:00
-  rendered 703 frames in 39s
-[19/40] khatma 002_161-161.mp4  23.4s  2027-01-04T16:52:00+03:00
-  rendered 901 frames in 50s
-[20/40] khatma 002_162-163.mp4  30.0s  2027-01-04T20:00:00+03:00
-  rendered 412 frames in 25s
-[21/40] featured f084_014_007-007.mp4  13.7s  2027-01-05T16:52:00+03:00
-  rendered 596 frames in 33s
-[22/40] featured f085_040_060-060.mp4  19.8s  2027-01-05T20:00:00+03:00
-  rendered 2261 frames in 123s
-[23/40] featured f086_055_001-013.mp4  75.3s  2027-01-06T16:52:00+03:00
-  rendered 695 frames in 39s
-[24/40] featured f087_103_001-003.mp4  23.2s  2027-01-06T20:00:00+03:00
-  rendered 478 frames in 29s
-[25/40] featured f088_050_016-016.mp4  15.9s  2027-01-07T16:52:00+03:00
-  rendered 480 frames in 27s
-[26/40] featured f089_009_051-051.mp4  16.0s  2027-01-07T20:00:00+03:00
-  rendered 1186 frames in 65s
-[27/40] featured f090_002_216-216.mp4  39.5s  2027-01-08T16:52:00+03:00
-  rendered 981 frames in 56s
-[28/40] featured f091_012_086-087.mp4  32.7s  2027-01-08T20:00:00+03:00
-  rendered 411 frames in 25s
-[29/40] featured f092_003_139-139.mp4  13.7s  2027-01-09T16:52:00+03:00
-  rendered 1226 frames in 67s
-[30/40] featured f093_097_001-005.mp4  40.9s  2027-01-09T20:00:00+03:00
-  rendered 2020 frames in 109s
-[31/40] featured f094_036_001-009.mp4  67.3s  2027-01-10T16:52:00+03:00
-  retry https://api.quran.com/api/v4/recitations/2/by_chapter/59: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
-  rendered 1899 frames in 103s
-[32/40] featured f095_059_022-024.mp4  63.3s  2027-01-10T20:00:00+03:00
-  rendered 2268 frames in 126s
-[33/40] featured f096_018_001-005.mp4  75.6s  2027-01-11T16:52:00+03:00
-  rendered 1137 frames in 65s
-[34/40] featured f097_002_201-202.mp4  37.9s  2027-01-11T20:00:00+03:00
-  rendered 1513 frames in 84s
-[35/40] featured f098_003_190-191.mp4  50.4s  2027-01-12T16:52:00+03:00
-  rendered 1560 frames in 85s
-[36/40] featured f099_025_063-067.mp4  52.0s  2027-01-12T20:00:00+03:00
-  rendered 561 frames in 30s
-[37/40] featured f100_108_001-003.mp4  18.7s  2027-01-13T16:52:00+03:00
-  rendered 1640 frames in 89s
-[38/40] featured f101_099_001-008.mp4  54.6s  2027-01-13T20:00:00+03:00
-  rendered 1169 frames in 64s
-[39/40] featured f102_057_004-004.mp4  38.9s  2027-01-14T16:52:00+03:00
-  rendered 1368 frames in 76s
-[40/40] featured f103_102_001-008.mp4  45.6s  2027-01-14T20:00:00+03:00
-Next position: {'next_surah': 2, 'next_ayah': 164, 'next_background': 60, 'clips_made': 292, 'khatmas_completed': 0, 'next_painting': 232, 'khatma_clips': 176, 'next_featured': 103}
+Scene library: 30 scenes
+  rendered 3038 frames in 92s
+[1/20] khatma 002_164-164.mp4  101.2s  2027-01-02T10:00:00+03:00
+  rendered 1461 frames in 45s
+[2/20] khatma 002_165-165.mp4  48.7s  2027-01-02T16:30:00+03:00
+  rendered 556 frames in 19s
+[3/20] khatma 002_166-166.mp4  18.5s  2027-01-03T10:00:00+03:00
+  rendered 1142 frames in 27s
+[4/20] khatma 002_167-167.mp4  38.0s  2027-01-03T16:30:00+03:00
+  rendered 872 frames in 26s
+[5/20] khatma 002_168-168.mp4  29.1s  2027-01-04T10:00:00+03:00
+  rendered 605 frames in 18s
+[6/20] khatma 002_169-169.mp4  20.1s  2027-01-04T16:30:00+03:00
+  rendered 1132 frames in 33s
+[7/20] khatma 002_170-170.mp4  37.7s  2027-01-05T10:00:00+03:00
+  rendered 913 frames in 29s
+[8/20] khatma 002_171-171.mp4  30.4s  2027-01-05T16:30:00+03:00
+  rendered 602 frames in 15s
+[9/20] khatma 002_172-172.mp4  20.0s  2027-01-06T10:00:00+03:00
+  rendered 1077 frames in 33s
+[10/20] khatma 002_173-173.mp4  35.9s  2027-01-06T16:30:00+03:00
+  rendered 1582 frames in 51s
+[11/20] khatma 002_174-174.mp4  52.7s  2027-01-07T10:00:00+03:00
+  rendered 630 frames in 20s
+[12/20] khatma 002_175-175.mp4  21.0s  2027-01-07T16:30:00+03:00
+  rendered 668 frames in 20s
+[13/20] khatma 002_176-176.mp4  22.3s  2027-01-08T10:00:00+03:00
+  rendered 3403 frames in 103s
+[14/20] khatma 002_177-177.mp4  113.4s  2027-01-08T16:30:00+03:00
+  rendered 1874 frames in 50s
+[15/20] khatma 002_178-178.mp4  62.5s  2027-01-09T10:00:00+03:00
+  rendered 449 frames in 13s
+[16/20] khatma 002_179-179.mp4  14.9s  2027-01-09T16:30:00+03:00
+  rendered 749 frames in 24s
+[17/20] khatma 002_180-180.mp4  25.0s  2027-01-10T10:00:00+03:00
+  rendered 729 frames in 17s
+[18/20] khatma 002_181-181.mp4  24.3s  2027-01-10T16:30:00+03:00
+  rendered 728 frames in 20s
+[19/20] khatma 002_182-182.mp4  24.2s  2027-01-11T10:00:00+03:00
+  rendered 672 frames in 18s
+[20/20] khatma 002_183-183.mp4  22.4s  2027-01-11T16:30:00+03:00
+Next position: {'next_surah': 2, 'next_ayah': 184, 'next_background': 60, 'clips_made': 312, 'khatmas_completed': 0, 'next_painting': 232, 'khatma_clips': 196, 'next_featured': 103, 'next_scene': 20}
