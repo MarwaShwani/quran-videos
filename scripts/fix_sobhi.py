@@ -28,6 +28,12 @@ SOBHI_OTHER = {65: ["https://media.way2quran.com/islam-sobhi/hafs-an-asim/065.mp
 BAS_START, BAS_END, BAS_GAIN_DB = 6.72, 12.10, -3.5
 BAS_WORDS = [6.87, 7.32, 7.92, 9.10]
 SR = 16000
+# Aligning from ayah 1 only works while the window is a few minutes long. Deep into a long
+# surah (e.g. Al-Baqarah 109) the ayat are located first and aligned in a window around them.
+LONG_S = 420
+CHUNK_LIMIT_S = 300
+ANCHOR_AYAHS = 3
+MIN_CLIP_SCORE = 0.45
 
 
 def log(*a):
@@ -48,8 +54,29 @@ def clean_ar(w):
     return w
 
 
-def align(x, words, window_s):
-    """Return [(start_s, end_s, score)] per word, aligning words to the start of x."""
+def emissions(model, seg):
+    """CTC emissions for seg (1 x samples). Long audio is run in 30 s pieces with 2 s of
+    context on each side, because the model cannot take many minutes in one pass."""
+    import torch
+    n = seg.shape[1]
+    if n <= CHUNK_LIMIT_S * SR:
+        with torch.inference_mode():
+            return model(seg)[0]
+    step, pad, parts = 30 * SR, 2 * SR, []
+    for s0 in range(0, n, step):
+        a, b = max(0, s0 - pad), min(n, s0 + step + pad)
+        with torch.inference_mode():
+            em, _ = model(seg[:, a:b])
+        fps = em.shape[1] / (b - a)
+        i0 = int(round((s0 - a) * fps))
+        i1 = i0 + int(round(min(step, n - s0) * fps))
+        parts.append(em[:, i0:i1])
+    return torch.cat(parts, 1)
+
+
+def align(x, words, window_s, start_s=0.0):
+    """Return [(start_s, end_s, score)] per word, aligning words to the start of the
+    window x[start_s : start_s + window_s]. Times are on the clock of x."""
     import torch
     import torchaudio
     import uroman as ur
@@ -68,9 +95,8 @@ def align(x, words, window_s):
             r = "a"
         toks.append(r)
     log("romanized:", " ".join(toks))
-    seg = torch.from_numpy(x[: int(window_s * SR)]).unsqueeze(0)
-    with torch.inference_mode():
-        em, _ = model(seg)
+    seg = torch.from_numpy(x[int(start_s * SR): int((start_s + window_s) * SR)]).unsqueeze(0)
+    em = emissions(model, seg)
     transcript = ["*"] + toks + ["*"]
     targets = torch.tensor([[d[c] for w in transcript for c in w]], dtype=torch.int32)
     ali, scores = torchaudio.functional.forced_align(em, targets, blank=0)
@@ -82,13 +108,87 @@ def align(x, words, window_s):
         ws = spans[i:i + len(w)]
         i += len(w)
         if w == "*":
-            log(f"  star span {ws[0].start * ratio:.2f}-{ws[-1].end * ratio:.2f}")
+            log(f"  star span {start_s + ws[0].start * ratio:.2f}-{start_s + ws[-1].end * ratio:.2f}")
             continue
-        s = ws[0].start * ratio
-        e = ws[-1].end * ratio
+        s = start_s + ws[0].start * ratio
+        e = start_s + ws[-1].end * ratio
         sc = float(sum(t.score * (t.end - t.start) for t in ws) / sum(t.end - t.start for t in ws))
         out.append((round(s, 3), round(e, 3), round(sc, 3)))
     return out
+
+
+def chapter_texts(s):
+    """{ayah: uthmani text} for the whole surah in one request, or None."""
+    try:
+        d = build.get_json(f"{dw.QURAN_API}/quran/verses/uthmani", {"chapter_number": s})
+        out = {int(v["verse_key"].split(":")[1]): v["text_uthmani"] for v in d["verses"]}
+        return out or None
+    except BaseException as e:  # noqa: BLE001  (get_json raises SystemExit on 4xx)
+        log("chapter text failed, fetching ayah by ayah:", e)
+    try:
+        n = build.get_json(f"{dw.QURAN_API}/chapters/{s}")["chapter"]["verses_count"]
+        return {a: " ".join(dw.ayah_words(build.get_json, s, a)) for a in range(1, n + 1)}
+    except BaseException as e:  # noqa: BLE001
+        log("ayah texts failed:", e)
+        return None
+
+
+def mp3quran_timing(s):
+    """{ayah: (start_s, end_s)} from mp3quran's ayah timings for Islam Sobhi, if they
+    publish any. Only used as a hint: the window around it is checked by alignment."""
+    try:
+        reads = build.get_json("https://mp3quran.net/api/v3/ayat_timing/reads")
+        if isinstance(reads, dict):
+            reads = reads.get("reads") or next((v for v in reads.values() if isinstance(v, list)), [])
+        r = next((r for r in reads if "islam-sobhi" in json.dumps(r, ensure_ascii=False)
+                  or "إسلام صبحي" in json.dumps(r, ensure_ascii=False)), None)
+        if not r:
+            log("mp3quran has no ayah timing for Islam Sobhi")
+            return None
+        t = build.get_json("https://mp3quran.net/api/v3/ayat_timing", {"surah": s, "read": r["id"]})
+        if isinstance(t, dict):
+            t = next((v for v in t.values() if isinstance(v, list)), [])
+        out = {int(e["ayah"]): (e["start_time"] / 1000.0, e["end_time"] / 1000.0)
+               for e in t if int(e.get("ayah") or 0) > 0}
+        log(f"mp3quran ayah timing: read {r.get('id')}, {len(out)} ayat")
+        return out or None
+    except BaseException as e:  # noqa: BLE001
+        log("mp3quran timing failed:", e)
+        return None
+
+
+def locate(x, s, A, B, ayahs):
+    """Align ayahs (ANCHOR_AYAHS before A, then A..B) inside a window found from
+    mp3quran timings or from each ayah's share of the surah's letters. Returns the
+    alignment, or stops the run if no window gives a clean one."""
+    dur = len(x) / SR
+    A0 = ayahs[0][0]
+    words = [w for _, ws in ayahs for w in ws]
+    n_before = sum(len(ws) for a, ws in ayahs if a < A)
+    cands = []
+    tim = mp3quran_timing(s)
+    if tim and A0 in tim and B in tim and tim[B][1] <= dur + 5:
+        cands.append(("mp3quran timing", tim[A0][0], tim[B][1], 90.0))
+    texts = chapter_texts(s)
+    if texts:
+        ch = {a: len(re.sub(r"\s", "", clean_ar(t))) for a, t in texts.items()}
+        tot = sum(ch.values())
+        t0 = dur * sum(v for a, v in ch.items() if a < A0) / tot
+        t1 = dur * sum(v for a, v in ch.items() if a <= B) / tot
+        m = max(180.0, 0.04 * dur)
+        cands += [("letter share", t0, t1, m), ("letter share, wider", t0, t1, 2.5 * m)]
+    for how, t0, t1, m in cands:
+        w0, w1 = max(0.0, t0 - m), min(dur, t1 + m)
+        log(f"locate by {how}: ayah {A0} ~{t0:.0f}s, ayah {B} ends ~{t1:.0f}s, window {w0:.0f}-{w1:.0f}s")
+        ali = align(x, words, w1 - w0, start_s=w0)
+        clip = ali[n_before:]
+        mean = sum(sc for _, _, sc in clip) / len(clip)
+        edge = (w0 > 0 and ali[0][0] < w0 + 2) or (w1 < dur and clip[-1][1] > w1 - 2)
+        log(f"  clip words mean score {mean:.2f}{', at the window edge' if edge else ''}")
+        if mean >= MIN_CLIP_SCORE and not edge:
+            return ali
+    raise SystemExit(f"Could not find {s}:{A}-{B} in Islam Sobhi's surah file with a clean "
+                     "alignment; no video was made.")
 
 
 def speech_end(x, t, max_extra=0.9):
@@ -142,7 +242,11 @@ def main():
     ayahs = [(a, dw.ayah_words(build.get_json, s, a)) for a in range(1, B + 1)]
     words = [w for _, ws in ayahs for w in ws]
     est = min(len(x) / SR, 40 + 2.2 * len(words))
-    ali = align(x, words, est)
+    if A > 1 and est > LONG_S:
+        ayahs = [(a, ws) for a, ws in ayahs if a >= max(1, A - ANCHOR_AYAHS)]
+        ali = locate(x, s, A, B, ayahs)
+    else:
+        ali = align(x, words, est)
     k = 0
     per_ayah = []
     for a, ws in ayahs:
